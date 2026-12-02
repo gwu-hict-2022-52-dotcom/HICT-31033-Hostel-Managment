@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand_primary">#0F7C83</color>
+    <color name="brand_primary_dark">#09636B</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_primary_container">#DFF3F2</color>
+    <color name="brand_on_primary_container">#14545A</color>
+    <color name="brand_secondary">#14B8A6</color>
+    <color name="brand_on_secondary">#FFFFFF</color>
+    <color name="brand_tertiary">#38BDF8</color>
+    <color name="accent_magenta">#C026D3</color>
+    <color name="accent_coral">#BE123C</color>
+
+    <color name="surface_light">#F5F7F7</color>
+    <color name="card_light">#FFFFFF</color>
+    <color name="on_surface_light">#1F2937</color>
+    <color name="on_surface_variant_light">#697586</color>
+    <color name="outline_light">#DDE6E4</color>
+
+    <color name="surface_dark">#140F22</color>
+    <color name="card_dark">#211832</color>
+    <color name="on_surface_dark">#FFF7E6</color>
+    <color name="on_surface_variant_dark">#D1C4E0</color>
+    <color name="outline_dark">#594A6B</color>
+    <color name="primary_dark_theme">#D5B3FF</color>
+    <color name="on_primary_dark_theme">#2C1045</color>
+    <color name="primary_container_dark">#3A2154</color>
+    <color name="on_primary_container_dark">#F4E9FF</color>
+
+    <color name="error_color">#DC2626</color>
+    <color name="success_color">#16A34A</color>
+    <color name="logo_background">#0F766E</color>
+    <color name="logo_foreground">#FFFFFF</color>
+</resources>

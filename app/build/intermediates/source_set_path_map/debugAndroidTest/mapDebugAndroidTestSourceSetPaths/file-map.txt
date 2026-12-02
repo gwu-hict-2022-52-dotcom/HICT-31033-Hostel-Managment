@@ -1,0 +1,12 @@
+com.hostelmanagement.app.test.app-core-1.6.1-0 C:\Users\HP\.gradle\caches\9.9.2\transforms\0464acdd138bae133f52985138af030e\transformed\core-1.6.1\res
+com.hostelmanagement.app.test.app-annotation-experimental-1.4.1-1 C:\Users\HP\.gradle\caches\9.9.2\transforms\26ccc5bddc30573b3875373c7963b274\transformed\annotation-experimental-1.4.1\res
+com.hostelmanagement.app.test.app-room-testing-2.6.1-2 C:\Users\HP\.gradle\caches\9.9.2\transforms\270807c71ee51c71c3ce1b0d4fa50317\transformed\room-testing-2.6.1\res
+com.hostelmanagement.app.test.app-core-runtime-2.2.0-3 C:\Users\HP\.gradle\caches\9.9.2\transforms\421504970ee24d4fc7c97abf14dcbae5\transformed\core-runtime-2.2.0\res
+com.hostelmanagement.app.test.app-tracing-1.2.0-4 C:\Users\HP\.gradle\caches\9.9.2\transforms\4f2fac246ccb9a75554526cdf4f03e8f\transformed\tracing-1.2.0\res
+com.hostelmanagement.app.test.app-sqlite-2.4.0-5 C:\Users\HP\.gradle\caches\9.9.2\transforms\7148ee1bd5e9c64813721d49aa241225\transformed\sqlite-2.4.0\res
+com.hostelmanagement.app.test.app-sqlite-framework-2.4.0-6 C:\Users\HP\.gradle\caches\9.9.2\transforms\90b7e43908f8de8797ab2a1d0dde5a57\transformed\sqlite-framework-2.4.0\res
+com.hostelmanagement.app.test.app-room-runtime-2.6.1-7 C:\Users\HP\.gradle\caches\9.9.2\transforms\d3ad3081b08fd16c4b1ba042b86f02d8\transformed\room-runtime-2.6.1\res
+com.hostelmanagement.app.test.app-androidTest-8 D:\mini -project\HostelManagement\app\build\generated\res\resValues\androidTest\debug
+com.hostelmanagement.app.test.app-mergeDebugAndroidTestResources-9 D:\mini -project\HostelManagement\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\merged.dir
+com.hostelmanagement.app.test.app-mergeDebugAndroidTestResources-10 D:\mini -project\HostelManagement\app\build\intermediates\incremental\debugAndroidTest\mergeDebugAndroidTestResources\stripped.dir
+com.hostelmanagement.app.test.app-debugAndroidTest-11 D:\mini -project\HostelManagement\app\build\intermediates\merged_res\debugAndroidTest\mergeDebugAndroidTestResources

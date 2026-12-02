@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <application
+        android:name=".HostelApp"
+        android:allowBackup="false"
+        android:icon="@drawable/ic_app_logo"
+        android:roundIcon="@drawable/ic_app_logo"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Hostel"
+        tools:targetApi="34">
+
+        <activity
+            android:name=".ui.auth.SplashActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Hostel.Splash">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity android:name=".ui.auth.LoginActivity" android:exported="false" />
+        <activity android:name=".ui.auth.RegisterActivity" android:exported="false" />
+        <activity android:name=".ui.auth.ForgotPasswordActivity" android:exported="false" />
+        <activity android:name=".ui.auth.VerifyEmailActivity" android:exported="false" />
+        <activity android:name=".ui.auth.ResetPasswordActivity" android:exported="false" />
+        <activity android:name=".ui.auth.ResetSuccessActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminHomeActivity" android:exported="false" />
+        <activity android:name=".ui.student.StudentHomeActivity" android:exported="false" />
+        <activity android:name=".ui.student.StudentRoomActivity" android:exported="false" />
+        <activity android:name=".ui.student.StudentPaymentsActivity" android:exported="false" />
+        <activity android:name=".ui.student.StudentComplaintsActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminStudentsActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminRoomsActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminRoomRequestsActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminPaymentsActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminAnnouncementsActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminComplaintsActivity" android:exported="false" />
+        <activity android:name=".ui.admin.AdminReportsActivity" android:exported="false" />
+        <activity android:name=".ui.module.ProfileActivity" android:exported="false" />
+        <activity android:name=".ui.student.NotificationsActivity" android:exported="false" />
+        <activity android:name=".ui.student.StudentFinanceActivity" android:exported="false" />
+        <activity android:name=".ui.auth.RoleConfirmationActivity" android:exported="false" />
+        <activity android:name=".ui.wellness.MeditationActivity" android:exported="false" />
+
+    </application>
+</manifest>

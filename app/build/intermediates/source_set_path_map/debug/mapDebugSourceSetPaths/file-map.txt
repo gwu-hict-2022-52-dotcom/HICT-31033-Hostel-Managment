@@ -1,0 +1,54 @@
+com.hostelmanagement.app-emoji2-views-helper-1.3.0-0 C:\Users\HP\.gradle\caches\9.9.2\transforms\00ca27953124c4dbdb9fd41045d3539c\transformed\emoji2-views-helper-1.3.0\res
+com.hostelmanagement.app-browser-1.4.0-1 C:\Users\HP\.gradle\caches\9.9.2\transforms\031b7e187bfa36d8b057a1db1d1f76e3\transformed\browser-1.4.0\res
+com.hostelmanagement.app-fragment-1.5.7-2 C:\Users\HP\.gradle\caches\9.9.2\transforms\064c8e62a8571892ab399cf9f70b9ed3\transformed\fragment-1.5.7\res
+com.hostelmanagement.app-room-ktx-2.6.1-3 C:\Users\HP\.gradle\caches\9.9.2\transforms\0b3b1e9c42dc3e0f18da4b4eb5bdb2a2\transformed\room-ktx-2.6.1\res
+com.hostelmanagement.app-profileinstaller-1.4.0-4 C:\Users\HP\.gradle\caches\9.9.2\transforms\0dfe9435e26e7b1625158cf2b806ad99\transformed\profileinstaller-1.4.0\res
+com.hostelmanagement.app-play-services-basement-18.4.0-5 C:\Users\HP\.gradle\caches\9.9.2\transforms\1401aaee14eec62f880854645b51e627\transformed\play-services-basement-18.4.0\res
+com.hostelmanagement.app-drawerlayout-1.1.1-6 C:\Users\HP\.gradle\caches\9.9.2\transforms\15cb40c32ed0619b4caf1009f64ee22e\transformed\drawerlayout-1.1.1\res
+com.hostelmanagement.app-annotation-experimental-1.4.1-7 C:\Users\HP\.gradle\caches\9.9.2\transforms\26ccc5bddc30573b3875373c7963b274\transformed\annotation-experimental-1.4.1\res
+com.hostelmanagement.app-firebase-messaging-24.1.0-8 C:\Users\HP\.gradle\caches\9.9.2\transforms\28ef1798b6c431e47204250afb2bd67d\transformed\firebase-messaging-24.1.0\res
+com.hostelmanagement.app-lifecycle-runtime-release-9 C:\Users\HP\.gradle\caches\9.9.2\transforms\2e4aa3d6defbad89415d796be522a8d9\transformed\lifecycle-runtime-release\res
+com.hostelmanagement.app-lifecycle-viewmodel-savedstate-2.8.7-10 C:\Users\HP\.gradle\caches\9.9.2\transforms\2eec5115bbda7247db59ec96c6bd429d\transformed\lifecycle-viewmodel-savedstate-2.8.7\res
+com.hostelmanagement.app-core-1.15.0-11 C:\Users\HP\.gradle\caches\9.9.2\transforms\30139070b32ee9caede75b3d7446907f\transformed\core-1.15.0\res
+com.hostelmanagement.app-lifecycle-livedata-2.8.7-12 C:\Users\HP\.gradle\caches\9.9.2\transforms\38b4653d4c23d962ac7acd49713f1e18\transformed\lifecycle-livedata-2.8.7\res
+com.hostelmanagement.app-material-1.12.0-13 C:\Users\HP\.gradle\caches\9.9.2\transforms\3efbbad51a15a014440ed04080fe8c49\transformed\material-1.12.0\res
+com.hostelmanagement.app-core-runtime-2.2.0-14 C:\Users\HP\.gradle\caches\9.9.2\transforms\421504970ee24d4fc7c97abf14dcbae5\transformed\core-runtime-2.2.0\res
+com.hostelmanagement.app-coordinatorlayout-1.1.0-15 C:\Users\HP\.gradle\caches\9.9.2\transforms\445069c9246886683bad98a4ba29bfd2\transformed\coordinatorlayout-1.1.0\res
+com.hostelmanagement.app-startup-runtime-1.1.1-16 C:\Users\HP\.gradle\caches\9.9.2\transforms\4b88472a11850b7de3fd56785737bdbf\transformed\startup-runtime-1.1.1\res
+com.hostelmanagement.app-tracing-1.2.0-17 C:\Users\HP\.gradle\caches\9.9.2\transforms\4f2fac246ccb9a75554526cdf4f03e8f\transformed\tracing-1.2.0\res
+com.hostelmanagement.app-core-common-2.0.3-18 C:\Users\HP\.gradle\caches\9.9.2\transforms\519a489978875406919b3cd00bdd0fa8\transformed\core-common-2.0.3\res
+com.hostelmanagement.app-lifecycle-livedata-core-2.8.7-19 C:\Users\HP\.gradle\caches\9.9.2\transforms\522c8b34c97b748661cd4882c32c3314\transformed\lifecycle-livedata-core-2.8.7\res
+com.hostelmanagement.app-credentials-play-services-auth-1.3.0-20 C:\Users\HP\.gradle\caches\9.9.2\transforms\5fab911794aad10e1f3fe2962248f92c\transformed\credentials-play-services-auth-1.3.0\res
+com.hostelmanagement.app-appcompat-1.7.0-21 C:\Users\HP\.gradle\caches\9.9.2\transforms\659380c5e1185b3c70ee934d5d914e12\transformed\appcompat-1.7.0\res
+com.hostelmanagement.app-emoji2-1.3.0-22 C:\Users\HP\.gradle\caches\9.9.2\transforms\6a92d2eded4ea8a448061a7b8eac1541\transformed\emoji2-1.3.0\res
+com.hostelmanagement.app-play-services-auth-21.1.1-23 C:\Users\HP\.gradle\caches\9.9.2\transforms\6fe98e28ab7757a1063e3aac9ad9135e\transformed\play-services-auth-21.1.1\res
+com.hostelmanagement.app-sqlite-2.4.0-24 C:\Users\HP\.gradle\caches\9.9.2\transforms\7148ee1bd5e9c64813721d49aa241225\transformed\sqlite-2.4.0\res
+com.hostelmanagement.app-lifecycle-viewmodel-release-25 C:\Users\HP\.gradle\caches\9.9.2\transforms\71e4d24656a97764b7fbbfec8a81bbff\transformed\lifecycle-viewmodel-release\res
+com.hostelmanagement.app-recyclerview-1.3.2-26 C:\Users\HP\.gradle\caches\9.9.2\transforms\86df7a81be65b74a1aa4bebd82c303a6\transformed\recyclerview-1.3.2\res
+com.hostelmanagement.app-savedstate-1.2.1-27 C:\Users\HP\.gradle\caches\9.9.2\transforms\8c5756a922197061d46be64b7155d6eb\transformed\savedstate-1.2.1\res
+com.hostelmanagement.app-sqlite-framework-2.4.0-28 C:\Users\HP\.gradle\caches\9.9.2\transforms\90b7e43908f8de8797ab2a1d0dde5a57\transformed\sqlite-framework-2.4.0\res
+com.hostelmanagement.app-lifecycle-livedata-core-ktx-2.8.7-29 C:\Users\HP\.gradle\caches\9.9.2\transforms\930a45ebb4102c0fb4e5fe45ace92145\transformed\lifecycle-livedata-core-ktx-2.8.7\res
+com.hostelmanagement.app-viewpager2-1.1.0-beta02-30 C:\Users\HP\.gradle\caches\9.9.2\transforms\99ab6f80beab5f669f337b1dcbebbb05\transformed\viewpager2-1.1.0-beta02\res
+com.hostelmanagement.app-swiperefreshlayout-1.1.0-31 C:\Users\HP\.gradle\caches\9.9.2\transforms\a3527381ca7c275318c8b689126a60d9\transformed\swiperefreshlayout-1.1.0\res
+com.hostelmanagement.app-work-runtime-2.9.1-32 C:\Users\HP\.gradle\caches\9.9.2\transforms\a4b3ac86394fea8305b66d73bee540be\transformed\work-runtime-2.9.1\res
+com.hostelmanagement.app-constraintlayout-2.2.0-33 C:\Users\HP\.gradle\caches\9.9.2\transforms\aa7b773170b9f8eb1b2849afc3763f12\transformed\constraintlayout-2.2.0\res
+com.hostelmanagement.app-transition-1.5.0-34 C:\Users\HP\.gradle\caches\9.9.2\transforms\b071c468724d85c5c6410a2195f3abf6\transformed\transition-1.5.0\res
+com.hostelmanagement.app-play-services-base-18.3.0-35 C:\Users\HP\.gradle\caches\9.9.2\transforms\b288b8438a254fd640beba39b8e9a342\transformed\play-services-base-18.3.0\res
+com.hostelmanagement.app-lifecycle-service-2.8.7-36 C:\Users\HP\.gradle\caches\9.9.2\transforms\bc784386bda186b460baf262727cea17\transformed\lifecycle-service-2.8.7\res
+com.hostelmanagement.app-credentials-1.3.0-37 C:\Users\HP\.gradle\caches\9.9.2\transforms\bd28080185f2f3d7b5a0c3a13b8135f6\transformed\credentials-1.3.0\res
+com.hostelmanagement.app-room-runtime-2.6.1-38 C:\Users\HP\.gradle\caches\9.9.2\transforms\d3ad3081b08fd16c4b1ba042b86f02d8\transformed\room-runtime-2.6.1\res
+com.hostelmanagement.app-activity-1.9.3-39 C:\Users\HP\.gradle\caches\9.9.2\transforms\db6e3dcdb0ab18ec4fcb166588be8a19\transformed\activity-1.9.3\res
+com.hostelmanagement.app-firebase-common-21.0.0-40 C:\Users\HP\.gradle\caches\9.9.2\transforms\df7b9d0192567d46253522a7081d30f8\transformed\firebase-common-21.0.0\res
+com.hostelmanagement.app-core-ktx-1.15.0-41 C:\Users\HP\.gradle\caches\9.9.2\transforms\dffd8fe1e33258f0e18aed55644bcad1\transformed\core-ktx-1.15.0\res
+com.hostelmanagement.app-customview-poolingcontainer-1.0.0-42 C:\Users\HP\.gradle\caches\9.9.2\transforms\e83e3d132cdd3e3254b684141a9f2e11\transformed\customview-poolingcontainer-1.0.0\res
+com.hostelmanagement.app-cardview-1.0.0-43 C:\Users\HP\.gradle\caches\9.9.2\transforms\e91ce51d374fe2f6a5a65210839ec2cd\transformed\cardview-1.0.0\res
+com.hostelmanagement.app-lifecycle-process-2.8.7-44 C:\Users\HP\.gradle\caches\9.9.2\transforms\f367ae763188c745fd01b2cae99b15fe\transformed\lifecycle-process-2.8.7\res
+com.hostelmanagement.app-appcompat-resources-1.7.0-45 C:\Users\HP\.gradle\caches\9.9.2\transforms\f94258138266dc22befc88413ae790fc\transformed\appcompat-resources-1.7.0\res
+com.hostelmanagement.app-pngs-46 D:\mini -project\HostelManagement\app\build\generated\res\pngs\debug
+com.hostelmanagement.app-res-47 D:\mini -project\HostelManagement\app\build\generated\res\processDebugGoogleServices
+com.hostelmanagement.app-resValues-48 D:\mini -project\HostelManagement\app\build\generated\res\resValues\debug
+com.hostelmanagement.app-packageDebugResources-49 D:\mini -project\HostelManagement\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.hostelmanagement.app-packageDebugResources-50 D:\mini -project\HostelManagement\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.hostelmanagement.app-debug-51 D:\mini -project\HostelManagement\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.hostelmanagement.app-debug-52 D:\mini -project\HostelManagement\app\src\debug\res
+com.hostelmanagement.app-main-53 D:\mini -project\HostelManagement\app\src\main\res

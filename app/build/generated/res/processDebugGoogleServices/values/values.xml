@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="default_web_client_id" translatable="false">855762219804-inb6ipojk5jjl1mpnlcb1k6ove6bmk8b.apps.googleusercontent.com</string>
+    <string name="gcm_defaultSenderId" translatable="false">855762219804</string>
+    <string name="google_api_key" translatable="false">AIzaSyBorgWhwoFPuTi_k2NSttMbeZFvaJxFxZ0</string>
+    <string name="google_app_id" translatable="false">1:855762219804:android:8984057d13563190ed00d9</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBorgWhwoFPuTi_k2NSttMbeZFvaJxFxZ0</string>
+    <string name="google_storage_bucket" translatable="false">hostel-management-system-5e73c.firebasestorage.app</string>
+    <string name="project_id" translatable="false">hostel-management-system-5e73c</string>
+</resources>

@@ -1,0 +1,608 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    // users/{uid}: fullName, email, authProvider, optional phone,
+    //   createdAt and updatedAt. Contains private contact information.
+    // students/{uid}: userId, fullName, updatedAt. Name-only directory;
+    //   userId is immutable and equals the document ID.
+    // rooms/{roomId}: roomNumber, block, floor, capacity, occupied, status,
+    //   updatedAt, optional createdAt and lastAllocationStudentId.
+    // room_requests/{studentUid}: studentId, studentName, roomId, roomNumber,
+    //   block, floor, status, requestVersion, requestedAt, nullable reviewedAt,
+    //   reviewedBy and bedNumber. Student-owned, one document per student.
+    // allocations/{studentUid}: userId, roomId, roomNumber, block, floor,
+    //   integer bedNumber, active, allocatedAt and allocatedBy.
+    // notifications/{notificationId}: userId, title, body, type,
+    //   roomRequestId, createdAt, read and optional readAt.
+    // payments/{paymentId}: userId, title, amount, status, dueDate,
+    //   optional paidAt, createdAt and updatedAt.
+    // complaints/{complaintId}: userId, title, description, status,
+    //   createdAt and updatedAt.
+    // announcements/{announcementId}: title, body, createdBy, createdAt,
+    //   updatedAt. Admin authorization is based only on the trusted Auth
+    //   custom claim role == "ADMIN"; never on client-writable profile data.
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isAuthenticated()
+        && 'role' in request.auth.token
+        && request.auth.token.role == 'ADMIN';
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isDocOwner() {
+      return isAuthenticated() && request.auth.uid == resource.data.userId;
+    }
+
+    function uidUnchanged(data, field, expectedUid) {
+      return field in data && data[field] == expectedUid;
+    }
+
+    function uidNotModified(newData, oldData, field) {
+      return !(field in newData) || newData[field] == oldData[field];
+    }
+
+    function hasRequiredFields(data, fields) {
+      return data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function validString(value, minLength, maxLength) {
+      return value is string
+        && value.size() >= minLength
+        && value.size() <= maxLength;
+    }
+
+    function validOptionalString(data, field, maxLength) {
+      return !(field in data)
+        || (data[field] is string && data[field].size() <= maxLength);
+    }
+
+    function validTimestamp(value) {
+      return value is timestamp && value <= request.time;
+    }
+
+    function validOptionalTimestamp(data, field) {
+      return !(field in data) || validTimestamp(data[field]);
+    }
+
+    function validDocumentId(value) {
+      return value is string
+        && value.matches('^[A-Za-z0-9_-]{1,128}$');
+    }
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields(data, [
+          'fullName', 'email', 'authProvider', 'phone', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(data, [
+          'fullName', 'email', 'authProvider', 'createdAt', 'updatedAt'
+        ])
+        && validString(data.fullName, 1, 120)
+        && data.email is string
+        && data.email.size() <= 254
+        && (data.email == ''
+          || data.email.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$'))
+        && data.authProvider in ['password', 'google.com', 'github.com']
+        && validOptionalString(data, 'phone', 32)
+        && validTimestamp(data.createdAt)
+        && validTimestamp(data.updatedAt);
+    }
+
+    function isValidStudentDirectory(data) {
+      return hasOnlyAllowedFields(data, ['userId', 'fullName', 'updatedAt'])
+        && hasRequiredFields(data, ['userId', 'fullName', 'updatedAt'])
+        && validString(data.userId, 1, 128)
+        && validString(data.fullName, 1, 120)
+        && validTimestamp(data.updatedAt);
+    }
+
+    function isValidRoom(data) {
+      return hasOnlyAllowedFields(data, [
+          'roomNumber', 'block', 'floor', 'capacity', 'occupied', 'status',
+          'createdAt', 'updatedAt', 'lastAllocationStudentId'
+        ])
+        && hasRequiredFields(data, [
+          'roomNumber', 'block', 'floor', 'capacity', 'occupied', 'status', 'updatedAt'
+        ])
+        && validString(data.roomNumber, 1, 32)
+        && validString(data.block, 1, 80)
+        && data.floor is int
+        && data.floor >= 0
+        && data.floor <= 200
+        && data.capacity is int
+        && data.capacity > 0
+        && data.capacity <= 1000
+        && data.occupied is int
+        && data.occupied >= 0
+        && data.occupied <= data.capacity
+        && data.status in ['AVAILABLE', 'FULL', 'OCCUPIED', 'MAINTENANCE']
+        && validOptionalString(data, 'lastAllocationStudentId', 128)
+        && validOptionalTimestamp(data, 'createdAt')
+        && validTimestamp(data.updatedAt);
+    }
+
+    function isValidRoomRequest(data) {
+      return hasOnlyAllowedFields(data, [
+          'studentId', 'studentName', 'roomId', 'roomNumber', 'block', 'floor',
+          'status', 'requestVersion', 'requestedAt', 'reviewedAt', 'reviewedBy',
+          'bedNumber'
+        ])
+        && hasRequiredFields(data, [
+          'studentId', 'studentName', 'roomId', 'roomNumber', 'block', 'floor',
+          'status', 'requestVersion', 'requestedAt', 'reviewedAt', 'reviewedBy',
+          'bedNumber'
+        ])
+        && validString(data.studentId, 1, 128)
+        && validString(data.studentName, 1, 120)
+        && validDocumentId(data.roomId)
+        && validString(data.roomNumber, 1, 32)
+        && validString(data.block, 1, 80)
+        && data.floor is int
+        && data.floor >= 0
+        && data.floor <= 200
+        && data.status in ['PENDING', 'APPROVED', 'REJECTED']
+        && data.requestVersion is int
+        && data.requestVersion >= 1
+        && data.requestVersion <= 1000000
+        && validTimestamp(data.requestedAt)
+        && (data.status == 'PENDING'
+          ? data.reviewedAt == null
+            && data.reviewedBy == null
+            && data.bedNumber == null
+          : data.status == 'APPROVED'
+            ? data.reviewedAt is timestamp
+              && data.reviewedAt <= request.time
+              && validString(data.reviewedBy, 1, 128)
+              && data.bedNumber is int
+              && data.bedNumber >= 1
+              && data.bedNumber <= 1000
+            : data.reviewedAt is timestamp
+              && data.reviewedAt <= request.time
+              && validString(data.reviewedBy, 1, 128)
+              && data.bedNumber == null);
+    }
+
+    function isValidAllocation(data) {
+      return hasOnlyAllowedFields(data, [
+          'userId', 'roomId', 'roomNumber', 'block', 'floor', 'bedNumber',
+          'active', 'allocatedAt', 'allocatedBy'
+        ])
+        && hasRequiredFields(data, [
+          'userId', 'roomId', 'roomNumber', 'block', 'floor', 'bedNumber',
+          'active', 'allocatedAt', 'allocatedBy'
+        ])
+        && validString(data.userId, 1, 128)
+        && validDocumentId(data.roomId)
+        && validString(data.roomNumber, 1, 32)
+        && validString(data.block, 1, 80)
+        && data.floor is int
+        && data.floor >= 0
+        && data.floor <= 200
+        && data.bedNumber is int
+        && data.bedNumber >= 1
+        && data.bedNumber <= 1000
+        && data.active is bool
+        && validTimestamp(data.allocatedAt)
+        && validString(data.allocatedBy, 1, 128);
+    }
+
+    function isValidNotification(data) {
+      return hasOnlyAllowedFields(data, [
+          'userId', 'title', 'body', 'type', 'roomRequestId', 'createdAt',
+          'read', 'readAt'
+        ])
+        && hasRequiredFields(data, [
+          'userId', 'title', 'body', 'type', 'roomRequestId', 'createdAt', 'read'
+        ])
+        && validString(data.userId, 1, 128)
+        && validString(data.title, 1, 120)
+        && validString(data.body, 1, 1000)
+        && data.type in ['ROOM_REQUEST_APPROVED', 'ROOM_REQUEST_REJECTED']
+        && validString(data.roomRequestId, 1, 128)
+        && validTimestamp(data.createdAt)
+        && data.read is bool
+        && (data.read
+          ? ('readAt' in data && validTimestamp(data.readAt))
+          : !('readAt' in data));
+    }
+
+    function isValidPayment(data) {
+      return hasOnlyAllowedFields(data, [
+          'userId', 'title', 'amount', 'status', 'dueDate',
+          'paidAt', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(data, ['userId', 'title', 'amount', 'status', 'dueDate'])
+        && validString(data.userId, 1, 128)
+        && validString(data.title, 1, 120)
+        && data.amount is number
+        && data.amount > 0
+        && data.amount <= 100000000
+        && data.status in ['DUE', 'PENDING', 'PARTIAL', 'PAID', 'OVERDUE']
+        && validString(data.dueDate, 1, 80)
+        && validOptionalTimestamp(data, 'paidAt')
+        && validOptionalTimestamp(data, 'createdAt')
+        && validOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidComplaint(data) {
+      return hasOnlyAllowedFields(data, [
+          'userId', 'title', 'description', 'status', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(data, [
+          'userId', 'title', 'description', 'status', 'createdAt', 'updatedAt'
+        ])
+        && validString(data.userId, 1, 128)
+        && validString(data.title, 1, 120)
+        && validString(data.description, 1, 2000)
+        && data.status in ['OPEN', 'IN_PROGRESS', 'RESOLVED']
+        && validTimestamp(data.createdAt)
+        && validTimestamp(data.updatedAt);
+    }
+
+    function isValidStudentComplaintUpdate(oldData, newData) {
+      return isValidComplaint(newData)
+        && oldData.status == 'OPEN'
+        && newData.status == 'OPEN'
+        && newData.userId == oldData.userId
+        && newData.createdAt == oldData.createdAt
+        && newData.updatedAt == request.time
+        && newData.diff(oldData).affectedKeys()
+          .hasOnly(['title', 'description', 'updatedAt']);
+    }
+
+    function isValidAnnouncement(data) {
+      return hasOnlyAllowedFields(data, [
+          'title', 'body', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && hasRequiredFields(data, [
+          'title', 'body', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && validString(data.title, 1, 120)
+        && validString(data.body, 1, 4000)
+        && validString(data.createdBy, 1, 128)
+        && validTimestamp(data.createdAt)
+        && validTimestamp(data.updatedAt);
+    }
+
+    function studentNameMatches(studentId, studentName) {
+      let studentPath = /databases/$(database)/documents/students/$(studentId);
+      return exists(studentPath)
+        && get(studentPath).data.userId == studentId
+        && get(studentPath).data.fullName == studentName;
+    }
+
+    function hasAvailableRoom(roomId, roomNumber, block, floor) {
+      let roomPath = /databases/$(database)/documents/rooms/$(roomId);
+      return exists(roomPath)
+        && get(roomPath).data.status in ['AVAILABLE', 'OCCUPIED']
+        && get(roomPath).data.capacity is int
+        && get(roomPath).data.occupied is int
+        && get(roomPath).data.occupied >= 0
+        && get(roomPath).data.occupied < get(roomPath).data.capacity
+        && get(roomPath).data.roomNumber == roomNumber
+        && get(roomPath).data.block == block
+        && get(roomPath).data.floor == floor;
+    }
+
+    function hasNoActiveAllocation(studentId) {
+      let allocationPath = /databases/$(database)/documents/allocations/$(studentId);
+      return !exists(allocationPath) || get(allocationPath).data.active != true;
+    }
+
+    function allocationMarkerUnchanged(oldData, newData) {
+      return ('lastAllocationStudentId' in oldData)
+        ? newData.lastAllocationStudentId == oldData.lastAllocationStudentId
+        : !('lastAllocationStudentId' in newData);
+    }
+
+    function isValidAllocationAssignment(studentId, roomId, bedNumber,
+                                         roomBefore, roomAfter) {
+      let requestPath = /databases/$(database)/documents/room_requests/$(studentId);
+      let allocationPath = /databases/$(database)/documents/allocations/$(studentId);
+      let requestBefore = get(requestPath).data;
+      let requestAfter = getAfter(requestPath).data;
+      let allocationBefore = get(allocationPath);
+      let allocationAfter = getAfter(allocationPath).data;
+      return requestBefore.studentId == studentId
+        && requestBefore.status == 'PENDING'
+        && requestAfter.studentId == studentId
+        && requestAfter.status == 'APPROVED'
+        && requestAfter.roomId == roomId
+        && requestAfter.bedNumber == bedNumber
+        && requestAfter.requestVersion == requestBefore.requestVersion
+        && requestAfter.requestedAt == requestBefore.requestedAt
+        && requestAfter.reviewedBy == request.auth.uid
+        && requestAfter.reviewedAt == request.time
+        && (!exists(allocationPath) || allocationBefore.data.active != true)
+        && allocationAfter.userId == studentId
+        && allocationAfter.roomId == roomId
+        && allocationAfter.roomNumber == roomBefore.roomNumber
+        && allocationAfter.block == roomBefore.block
+        && allocationAfter.floor == roomBefore.floor
+        && allocationAfter.bedNumber == bedNumber
+        && allocationAfter.active == true
+        && allocationAfter.allocatedBy == request.auth.uid
+        && allocationAfter.allocatedAt == request.time
+        && roomBefore.capacity is int
+        && roomBefore.occupied is int
+        && roomBefore.occupied < roomBefore.capacity
+        && roomBefore.status in ['AVAILABLE', 'OCCUPIED']
+        && bedNumber == roomBefore.occupied + 1
+        && roomAfter.capacity == roomBefore.capacity
+        && roomAfter.occupied == bedNumber
+        && roomAfter.occupied <= roomAfter.capacity
+        && roomAfter.roomNumber == roomBefore.roomNumber
+        && roomAfter.block == roomBefore.block
+        && roomAfter.floor == roomBefore.floor
+        && roomAfter.lastAllocationStudentId == studentId
+        && roomAfter.updatedAt == request.time
+        && roomAfter.status
+          == (roomAfter.occupied == roomAfter.capacity ? 'FULL' : 'OCCUPIED');
+    }
+
+    function isValidRoomRequestNotification(notificationId, data) {
+      let requestPath = /databases/$(database)/documents/room_requests/$(data.roomRequestId);
+      let requestBefore = get(requestPath).data;
+      let requestAfter = getAfter(requestPath).data;
+      let isApproved = data.type == 'ROOM_REQUEST_APPROVED';
+      let suffix = isApproved ? 'approved' : 'rejected';
+      return isValidNotification(data)
+        && data.createdAt == request.time
+        && data.read == false
+        && data.userId == data.roomRequestId
+        && notificationId
+          == 'room-' + data.roomRequestId + '-'
+            + string(requestAfter.requestVersion) + '-' + suffix
+        && requestBefore.status == 'PENDING'
+        && requestAfter.studentId == data.roomRequestId
+        && requestAfter.status == (isApproved ? 'APPROVED' : 'REJECTED')
+        && requestAfter.reviewedBy == request.auth.uid;
+    }
+
+    match /users/{uid} {
+      // Private profile/contact information is visible only to its owner.
+      allow get: if isOwner(uid);
+      allow list: if false;
+      allow create: if isOwner(uid)
+        && isValidUser(request.resource.data)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(uid)
+        && isValidUser(request.resource.data)
+        && uidNotModified(request.resource.data, resource.data, 'uid')
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['fullName', 'phone', 'updatedAt'])
+        && request.resource.data.email == resource.data.email
+        && request.resource.data.authProvider == resource.data.authProvider;
+      allow delete: if isAdmin();
+    }
+
+    match /students/{uid} {
+      // This directory intentionally contains no email, phone, or private settings.
+      allow get: if isOwner(uid) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(uid)
+        && isValidStudentDirectory(request.resource.data)
+        && uidUnchanged(request.resource.data, 'userId', uid)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isOwner(uid)
+        && isValidStudentDirectory(request.resource.data)
+        && uidNotModified(request.resource.data, resource.data, 'userId')
+        && request.resource.data.userId == uid
+        && request.resource.data.updatedAt == request.time
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['fullName', 'updatedAt']);
+      allow delete: if false;
+    }
+
+    match /rooms/{roomId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin()
+        && isValidRoom(request.resource.data)
+        && (!('createdAt' in request.resource.data)
+          || request.resource.data.createdAt == request.time)
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidRoom(request.resource.data)
+        && (!('createdAt' in resource.data)
+          || request.resource.data.createdAt == resource.data.createdAt)
+        && request.resource.data.updatedAt == request.time
+        && (
+          (request.resource.data.occupied == resource.data.occupied
+            && allocationMarkerUnchanged(resource.data, request.resource.data))
+          || (request.resource.data.occupied == resource.data.occupied + 1
+            && isValidAllocationAssignment(
+              request.resource.data.lastAllocationStudentId,
+              roomId,
+              request.resource.data.occupied,
+              resource.data,
+              request.resource.data))
+        );
+      allow delete: if isAdmin() && resource.data.occupied == 0;
+    }
+
+    match /room_requests/{studentId} {
+      allow get: if isOwner(studentId) || isAdmin();
+      allow list: if isAdmin();
+      allow create: if isOwner(studentId)
+        && isValidRoomRequest(request.resource.data)
+        && uidUnchanged(request.resource.data, 'studentId', studentId)
+        && request.resource.data.status == 'PENDING'
+        && request.resource.data.requestVersion == 1
+        && request.resource.data.requestedAt == request.time
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedBy == null
+        && request.resource.data.bedNumber == null
+        && studentNameMatches(studentId, request.resource.data.studentName)
+        && hasAvailableRoom(
+          request.resource.data.roomId,
+          request.resource.data.roomNumber,
+          request.resource.data.block,
+          request.resource.data.floor)
+        && hasNoActiveAllocation(studentId);
+      allow update: if isValidRoomRequest(request.resource.data)
+        && uidNotModified(request.resource.data, resource.data, 'studentId')
+        && request.resource.data.studentId == studentId
+        && (
+          (isOwner(studentId)
+            && resource.data.status == 'REJECTED'
+            && request.resource.data.status == 'PENDING'
+            && request.resource.data.requestVersion == resource.data.requestVersion + 1
+            && request.resource.data.requestedAt == request.time
+            && request.resource.data.reviewedAt == null
+            && request.resource.data.reviewedBy == null
+            && request.resource.data.bedNumber == null
+            && studentNameMatches(studentId, request.resource.data.studentName)
+            && hasAvailableRoom(
+              request.resource.data.roomId,
+              request.resource.data.roomNumber,
+              request.resource.data.block,
+              request.resource.data.floor)
+            && hasNoActiveAllocation(studentId)
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly([
+                'studentName', 'roomId', 'roomNumber', 'block', 'floor',
+                'status', 'requestVersion', 'requestedAt', 'reviewedAt',
+                'reviewedBy', 'bedNumber'
+              ]))
+          || (isAdmin()
+            && studentId != request.auth.uid
+            && resource.data.status == 'PENDING'
+            && request.resource.data.status in ['APPROVED', 'REJECTED']
+            && request.resource.data.reviewedAt == request.time
+            && request.resource.data.reviewedBy == request.auth.uid
+            && request.resource.data.studentName == resource.data.studentName
+            && request.resource.data.roomId == resource.data.roomId
+            && request.resource.data.roomNumber == resource.data.roomNumber
+            && request.resource.data.block == resource.data.block
+            && request.resource.data.floor == resource.data.floor
+            && request.resource.data.requestVersion == resource.data.requestVersion
+            && request.resource.data.requestedAt == resource.data.requestedAt
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['status', 'bedNumber', 'reviewedAt', 'reviewedBy'])
+            && (request.resource.data.status == 'APPROVED'
+              ? isValidAllocationAssignment(
+                studentId,
+                resource.data.roomId,
+                request.resource.data.bedNumber,
+                get(/databases/$(database)/documents/rooms/$(resource.data.roomId)).data,
+                getAfter(/databases/$(database)/documents/rooms/$(resource.data.roomId)).data)
+              : request.resource.data.bedNumber == null))
+        );
+      allow delete: if false;
+    }
+
+    match /allocations/{allocationId} {
+      // Permit the owner to check their UID-keyed allocation even before one exists.
+      allow get: if isAdmin() || isOwner(allocationId) || isDocOwner();
+      allow list: if isAdmin() || isDocOwner();
+      allow create: if isAdmin()
+        && allocationId == request.resource.data.userId
+        && isValidAllocation(request.resource.data)
+        && isValidAllocationAssignment(
+          allocationId,
+          request.resource.data.roomId,
+          request.resource.data.bedNumber,
+          get(/databases/$(database)/documents/rooms/$(request.resource.data.roomId)).data,
+          getAfter(/databases/$(database)/documents/rooms/$(request.resource.data.roomId)).data);
+      allow update: if isAdmin()
+        && allocationId == request.resource.data.userId
+        && resource.data.active == false
+        && isValidAllocation(request.resource.data)
+        && isValidAllocationAssignment(
+          allocationId,
+          request.resource.data.roomId,
+          request.resource.data.bedNumber,
+          get(/databases/$(database)/documents/rooms/$(request.resource.data.roomId)).data,
+          getAfter(/databases/$(database)/documents/rooms/$(request.resource.data.roomId)).data);
+      allow delete: if false;
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if isDocOwner() && isValidNotification(resource.data);
+      allow create: if isAdmin()
+        && isValidRoomRequestNotification(notificationId, request.resource.data);
+      allow update: if isOwner(resource.data.userId)
+        && isValidNotification(request.resource.data)
+        && resource.data.read == false
+        && request.resource.data.read == true
+        && request.resource.data.readAt == request.time
+        && uidNotModified(request.resource.data, resource.data, 'userId')
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['read', 'readAt']);
+      allow delete: if false;
+    }
+
+    match /payments/{paymentId} {
+      allow read: if isAdmin() || isDocOwner();
+      allow create: if isAdmin() && isValidPayment(request.resource.data);
+      allow update: if isAdmin()
+        && isValidPayment(request.resource.data)
+        && request.resource.data.userId == resource.data.userId
+        && (!('createdAt' in resource.data)
+          || request.resource.data.createdAt == resource.data.createdAt);
+      allow delete: if isAdmin();
+    }
+
+    match /complaints/{complaintId} {
+      allow read: if isAdmin() || isDocOwner();
+      allow create: if isAuthenticated()
+        && isValidComplaint(request.resource.data)
+        && uidUnchanged(request.resource.data, 'userId', request.auth.uid)
+        && request.resource.data.status == 'OPEN'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if (isAdmin()
+          && isValidComplaint(request.resource.data)
+          && uidNotModified(request.resource.data, resource.data, 'userId')
+          && request.resource.data.userId == resource.data.userId
+          && request.resource.data.title == resource.data.title
+          && request.resource.data.description == resource.data.description
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.updatedAt == request.time
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'updatedAt']))
+        || (isOwner(resource.data.userId)
+          && isValidStudentComplaintUpdate(resource.data, request.resource.data));
+      allow delete: if (isAdmin() && isValidComplaint(resource.data))
+        || (isOwner(resource.data.userId)
+          && isValidComplaint(resource.data)
+          && resource.data.status == 'OPEN');
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if isAuthenticated();
+      allow create: if isAdmin()
+        && isValidAnnouncement(request.resource.data)
+        && request.resource.data.createdBy == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidAnnouncement(request.resource.data)
+        && request.resource.data.createdBy == resource.data.createdBy
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,375 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="accent_coral">#BE123C</color>
+    <color name="accent_magenta">#C026D3</color>
+    <color name="brand_on_primary">#FFFFFF</color>
+    <color name="brand_on_primary_container">#14545A</color>
+    <color name="brand_on_secondary">#FFFFFF</color>
+    <color name="brand_primary">#0F7C83</color>
+    <color name="brand_primary_container">#DFF3F2</color>
+    <color name="brand_primary_dark">#09636B</color>
+    <color name="brand_secondary">#14B8A6</color>
+    <color name="brand_tertiary">#38BDF8</color>
+    <color name="card_dark">#211832</color>
+    <color name="card_light">#FFFFFF</color>
+    <color name="error_color">#DC2626</color>
+    <color name="logo_background">#0F766E</color>
+    <color name="logo_foreground">#FFFFFF</color>
+    <color name="on_primary_container_dark">#F4E9FF</color>
+    <color name="on_primary_dark_theme">#2C1045</color>
+    <color name="on_surface_dark">#FFF7E6</color>
+    <color name="on_surface_light">#1F2937</color>
+    <color name="on_surface_variant_dark">#D1C4E0</color>
+    <color name="on_surface_variant_light">#697586</color>
+    <color name="outline_dark">#594A6B</color>
+    <color name="outline_light">#DDE6E4</color>
+    <color name="primary_container_dark">#3A2154</color>
+    <color name="primary_dark_theme">#D5B3FF</color>
+    <color name="success_color">#16A34A</color>
+    <color name="surface_dark">#140F22</color>
+    <color name="surface_light">#F5F7F7</color>
+    <plurals name="registered_student_count">
+        <item quantity="one">%d registered student</item>
+        <item quantity="other">%d registered students</item>
+    </plurals>
+    <string name="add">Add</string>
+    <string name="admin_complaints">Complaints</string>
+    <string name="admin_complaints_desc">Review and resolve maintenance requests.</string>
+    <string name="admin_dashboard">Admin Dashboard</string>
+    <string name="admin_home_title">Admin</string>
+    <string name="admin_payment_details">Student %1$s • ₹%2$s • %3$s • Due %4$s</string>
+    <string name="admin_reports">Reports</string>
+    <string name="admin_reports_desc">View occupancy and operational summaries.</string>
+    <string name="admin_rooms">Rooms</string>
+    <string name="admin_rooms_desc">Manage room allocation and availability.</string>
+    <string name="admin_students">Students</string>
+    <string name="admin_students_desc">Search and manage hostel students.</string>
+    <string name="announcement_body">Announcement details</string>
+    <string name="announcement_body_required">Enter announcement details.</string>
+    <string name="announcement_sign_in_required">Sign in again before publishing.</string>
+    <string name="announcement_title">Announcement title</string>
+    <string name="announcement_title_required">Enter an announcement title.</string>
+    <string name="app_appearance">Appearance</string>
+    <string name="app_language">App language</string>
+    <string name="app_name">HostelHub</string>
+    <string name="approve">APPROVE</string>
+    <string name="assigned_room">Assigned Room</string>
+    <string name="auth_brand">HOSTELIFY</string>
+    <string name="auth_step_1">1 / 4  •  Registration</string>
+    <string name="auth_step_2">2 / 4  •  Login</string>
+    <string name="auth_step_3">3 / 4  •  Verification</string>
+    <string name="auth_step_4">4 / 4  •  Role Confirmation</string>
+    <string name="auth_tagline">Hostel Management</string>
+    <string name="available_beds">Available</string>
+    <string name="available_rooms">Available\nRooms</string>
+    <string name="back">Back</string>
+    <string name="back_to_login">Back to sign in</string>
+    <string name="block_name">Block</string>
+    <string name="block_required">Enter a block.</string>
+    <string name="breathing_exercise">Breathing exercise</string>
+    <string name="cancel">Cancel</string>
+    <string name="change_profile_photo">Change photo</string>
+    <string name="complaint_deleted">Complaint deleted.</string>
+    <string name="complaint_description">Describe the issue</string>
+    <string name="complaint_options">Complaint options</string>
+    <string name="complaint_required_description">Describe the issue.</string>
+    <string name="complaint_required_title">Enter a complaint title.</string>
+    <string name="complaint_submitted">Complaint submitted.</string>
+    <string name="complaint_title">Complaint title</string>
+    <string name="complaint_tracker">Complaint Tracker</string>
+    <string name="complaint_updated">Complaint updated.</string>
+    <string name="confirm_approve_room_request">Approve the room request from %1$s?</string>
+    <string name="confirm_delete_complaint">Delete this complaint? This action cannot be undone.</string>
+    <string name="confirm_delete_room">Delete room %1$s? This action cannot be undone.</string>
+    <string name="confirm_password">Confirm password</string>
+    <string name="confirm_reject_room_request">Reject the room request from %1$s?</string>
+    <string name="confirm_room_request">Submit a request for %1$s?</string>
+    <string name="continue_github">Continue with GitHub</string>
+    <string name="continue_google">Continue with Google</string>
+    <string name="create_account">Create Account</string>
+    <string name="create_room">Create room</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="dashboard_action_message">%1$s is ready for the next app module.</string>
+    <string name="default_announcement">Notice: Diwali Break - Hostel Closing · Nov 12</string>
+    <string name="default_web_client_id" translatable="false">855762219804-inb6ipojk5jjl1mpnlcb1k6ove6bmk8b.apps.googleusercontent.com</string>
+    <string name="delete_complaint">Delete complaint</string>
+    <string name="delete_room">Delete room</string>
+    <string name="door_closed">Door Closed</string>
+    <string name="door_open">Door Open</string>
+    <string name="edit_complaint">Edit complaint</string>
+    <string name="edit_room">Edit room</string>
+    <string name="email">Email</string>
+    <string name="email_verified">✓ Email verified</string>
+    <string name="emergency_contact">Emergency contact</string>
+    <string name="emergency_contact_local_note">Emergency contact is saved on this device only.</string>
+    <string name="english">English</string>
+    <string name="err_account_disabled">This account has been disabled. Contact the hostel office.</string>
+    <string name="err_account_exists_other_provider">This email is registered with a different sign-in method. Use that method first.</string>
+    <string name="err_email_in_use">An account with this email already exists.</string>
+    <string name="err_email_invalid">Enter a valid email address</string>
+    <string name="err_email_required">Enter your email</string>
+    <string name="err_generic">Something went wrong. Please try again.</string>
+    <string name="err_github_cancelled">GitHub sign-in was cancelled.</string>
+    <string name="err_github_failed">GitHub sign-in failed or was cancelled.</string>
+    <string name="err_github_provider">GitHub OAuth is not configured correctly. Check the Firebase callback URL and GitHub OAuth app.</string>
+    <string name="err_github_provider_disabled">GitHub sign-in is not enabled in Firebase Authentication.</string>
+    <string name="err_google_cancelled">Google sign-in was cancelled.</string>
+    <string name="err_google_failed">Google sign-in failed or was cancelled.</string>
+    <string name="err_google_no_account">No Google account is available. Sign in to a Google account on this device.</string>
+    <string name="err_google_play_services">Google Sign-In requires Google Play services.</string>
+    <string name="err_invalid_credentials">Incorrect email or password.</string>
+    <string name="err_name_required">Enter your full name</string>
+    <string name="err_network">No internet connection. Check your network and retry.</string>
+    <string name="err_password_mismatch">Passwords do not match</string>
+    <string name="err_password_required">Enter your password</string>
+    <string name="err_password_short">Use at least 8 characters</string>
+    <string name="err_password_weak">Use letters and at least one number</string>
+    <string name="err_phone_invalid">Enter a valid phone number</string>
+    <string name="err_too_many_requests">Too many attempts. Please wait and try again.</string>
+    <string name="finance_complaints">Finance &amp; Complaints</string>
+    <string name="floor_number">Floor</string>
+    <string name="forgot_password">Forgot password?</string>
+    <string name="forgot_subtitle">Enter your email and we will send a verification code to reset your password.</string>
+    <string name="forgot_title">Forgot password?</string>
+    <string name="full_name">Full name</string>
+    <string name="gcm_defaultSenderId" translatable="false">855762219804</string>
+    <string name="get_room">Get Room</string>
+    <string name="good_morning">Good morning</string>
+    <string name="google_api_key" translatable="false">AIzaSyBorgWhwoFPuTi_k2NSttMbeZFvaJxFxZ0</string>
+    <string name="google_app_id" translatable="false">1:855762219804:android:8984057d13563190ed00d9</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyBorgWhwoFPuTi_k2NSttMbeZFvaJxFxZ0</string>
+    <string name="google_storage_bucket" translatable="false">hostel-management-system-5e73c.firebasestorage.app</string>
+    <string name="have_account">Already have an account? Sign in</string>
+    <string name="history">History</string>
+    <string name="home">Home</string>
+    <string name="hostel_announcements">Hostel Announcements</string>
+    <string name="hostel_info">Hostel information</string>
+    <string name="i_have_verified">I have verified</string>
+    <string name="invalid_capacity">Capacity must be greater than zero.</string>
+    <string name="invalid_floor">Enter a floor number that is 0 or greater.</string>
+    <string name="login_subtitle">Sign in to continue to HostelHub</string>
+    <string name="logout">Log out</string>
+    <string name="logout_confirm_message">You will need to sign in again to access your account.</string>
+    <string name="logout_confirm_title">Log out?</string>
+    <string name="made_for_you">Made for you</string>
+    <string name="mark_all_read">Mark all read</string>
+    <string name="meditation_greeting">How do you feel today?</string>
+    <string name="meditation_preview">Open wellness preview</string>
+    <string name="mindful_moment">Mindful moment</string>
+    <string name="mock_artist">M83 • Hurry Up, We\'re Dreaming</string>
+    <string name="mock_track">Midnight City</string>
+    <string name="msg_not_verified_yet">Email not verified yet. Check your inbox.</string>
+    <string name="msg_reset_sent">If that email is registered, a reset link is on its way.</string>
+    <string name="msg_verification_sent">Verification email sent.</string>
+    <string name="music_preview">Open music app preview</string>
+    <string name="my_plan">My plan</string>
+    <string name="new_complaint">New Complaint</string>
+    <string name="no_account">New to HostelHub? Create account</string>
+    <string name="no_available_rooms">No available rooms right now.</string>
+    <string name="no_complaints">No open complaints</string>
+    <string name="no_notifications">No notifications yet.</string>
+    <string name="no_payment_record">No latest payment record</string>
+    <string name="no_records">No records available yet.</string>
+    <string name="no_room_allocation">No active room allocation</string>
+    <string name="no_room_requests">No room requests found.</string>
+    <string name="no_search_results">No matching records found.</string>
+    <string name="not_assigned">Not assigned</string>
+    <string name="notification_marked_read">Notifications marked as read.</string>
+    <string name="notification_sign_in_required">Sign in to view notifications.</string>
+    <string name="notifications">Notifications</string>
+    <string name="now_playing">Now playing</string>
+    <string name="occupied_beds">Occupied</string>
+    <string name="occupied_rooms">Occupied\nRooms</string>
+    <string name="offline">Offline</string>
+    <string name="online">Online</string>
+    <string name="open_complaint_count">%1$d open complaint</string>
+    <string name="open_complaints">Open\nComplaints</string>
+    <string name="or_continue_with">or continue with</string>
+    <string name="password">Password</string>
+    <string name="payment_status">Payment Status</string>
+    <string name="pending">Pending</string>
+    <string name="pending_balance">Pending balance</string>
+    <string name="pending_payment_count">%1$d pending payment</string>
+    <string name="pending_payments">Pending\nPayments</string>
+    <string name="phone">Phone number</string>
+    <string name="proceed_dashboard">Proceed to Dashboard</string>
+    <string name="profile_image_save_failed">Could not save this photo. Try a different image.</string>
+    <string name="profile_photo">Profile photo</string>
+    <string name="profile_photo_local_note">Your photo is stored on this device only.</string>
+    <string name="profile_short">Profile</string>
+    <string name="profile_sign_in_required">Sign in again to update your profile.</string>
+    <string name="profile_updated">Profile updated successfully.</string>
+    <string name="project_id" translatable="false">hostel-management-system-5e73c</string>
+    <string name="publish_announcement">Publish announcement</string>
+    <string name="quick_actions">Quick Actions</string>
+    <string name="recently_played">Recently played</string>
+    <string name="register_subtitle">Join HostelHub as a student</string>
+    <string name="register_title">Create account</string>
+    <string name="reject">REJECT</string>
+    <string name="report_available_beds">%1$d remaining</string>
+    <string name="report_occupancy_rate">Occupancy rate</string>
+    <string name="report_occupied_beds">%1$d allocated</string>
+    <string name="report_percent">%1$d%%</string>
+    <string name="report_room_capacity">Room capacity</string>
+    <string name="report_total_beds">%1$d total beds</string>
+    <string name="request_room">Request Room</string>
+    <string name="requested_date_unavailable">Request date unavailable</string>
+    <string name="resend_email">Resend email</string>
+    <string name="role_confirm_message">Your registered role is confirmed. Proceed to your dashboard.</string>
+    <string name="role_confirmed">Account Verified</string>
+    <string name="room_already_assigned">Already Assigned</string>
+    <string name="room_available_detail">Block %1$s • Floor %2$d • %3$d beds available</string>
+    <string name="room_capacity">Capacity</string>
+    <string name="room_capacity_below_occupancy">Capacity cannot be lower than the current occupancy of %1$d.</string>
+    <string name="room_card_detail">Block %1$s • Floor %2$d • %3$d/%4$d occupied • %5$s</string>
+    <string name="room_card_title">Room %1$s</string>
+    <string name="room_number">Room number</string>
+    <string name="room_number_required">Enter a room number.</string>
+    <string name="room_occupancy_chart">Bed occupancy</string>
+    <string name="room_occupancy_graph_description">Bed occupancy: %1$d occupied, %2$d available, %3$d total.</string>
+    <string name="room_occupied_delete">This room has occupants and cannot be deleted.</string>
+    <string name="room_options">Room options</string>
+    <string name="room_request_approved">Room request approved.</string>
+    <string name="room_request_date">Requested: %1$s</string>
+    <string name="room_request_from_student">Request from %1$s</string>
+    <string name="room_request_pending">Request Pending</string>
+    <string name="room_request_rejected">Room request rejected.</string>
+    <string name="room_request_room_details">Requested: Room %1$s • Block %2$s • Floor %3$d</string>
+    <string name="room_request_status_title">Room request: %1$s</string>
+    <string name="room_request_student_details">Student ID: %1$s</string>
+    <string name="room_request_submitted">Room request submitted for admin approval.</string>
+    <string name="room_requests">Room Requests</string>
+    <string name="roommate_managed">Roommate details managed by hostel office</string>
+    <string name="roommate_pending">Roommate details will appear after allocation</string>
+    <string name="rooms_count_subtitle">%1$d rooms, %2$d available</string>
+    <string name="save_complaint">Save complaint</string>
+    <string name="save_profile">Save changes</string>
+    <string name="save_room">Save room</string>
+    <string name="search_available_rooms">Search available rooms by number, block or floor</string>
+    <string name="search_music">Search songs, albums, artists</string>
+    <string name="search_records">Search rooms, payments or complaints</string>
+    <string name="send_reset_link">Send Code</string>
+    <string name="settings">Settings</string>
+    <string name="sign_in">Sign In</string>
+    <string name="signed_in_as">Signed in as %1$s</string>
+    <string name="sleep_music">Sleep music</string>
+    <string name="stage_note">Dashboard modules arrive in later build stages.</string>
+    <string name="start_meditation">Start meditation</string>
+    <string name="student_complaints">Complaints</string>
+    <string name="student_complaints_desc">Raise and track maintenance requests.</string>
+    <string name="student_home_title">Student</string>
+    <string name="student_payments">Payments</string>
+    <string name="student_payments_desc">Review dues and payment history.</string>
+    <string name="student_profile">My profile</string>
+    <string name="student_profile_desc">Manage your hostel account details.</string>
+    <string name="student_registration">Student registration</string>
+    <string name="student_room">My room</string>
+    <string name="student_room_desc">View room details and roommate information.</string>
+    <string name="submit_complaint">Submit complaint</string>
+    <string name="sync_pending">Pending changes queued</string>
+    <string name="sync_ready">All changes synced</string>
+    <string name="sync_status">Sync status</string>
+    <string name="tagline">Smart hostel management</string>
+    <string name="tamil">Tamil</string>
+    <string name="theme_dark">Dark</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_system">System</string>
+    <string name="total">Total</string>
+    <string name="total_rooms">Total\nRooms</string>
+    <string name="total_students">Total\nStudents</string>
+    <string name="verify_code">Verify</string>
+    <string name="verify_message">We sent a verification link to your email address. Open it, then tap the button below.</string>
+    <string name="verify_title">Verify your email</string>
+    <string name="weekly_mood">Weekly mood</string>
+    <string name="welcome_admin">Welcome, Admin!</string>
+    <string name="welcome_back">Welcome back</string>
+    <string name="welcome_name">Welcome, %1$s!</string>
+    <style name="Shape.Hostel.Medium" parent="ShapeAppearance.Material3.MediumComponent">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">16dp</item>
+    </style>
+    <style name="TextAppearance.Hostel.Body" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.Hostel.BottomNav" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:gravity">center</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:textColor">?attr/colorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.Hostel.BrandHeader" parent="TextAppearance.Material3.TitleLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="TextAppearance.Hostel.Headline" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textColor">?attr/colorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Hostel.SectionLabel" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:textColor">?attr/colorPrimary</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Theme.Hostel" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/brand_primary</item>
+        <item name="colorOnPrimary">@color/brand_on_primary</item>
+        <item name="colorPrimaryContainer">@color/brand_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/brand_on_primary_container</item>
+        <item name="colorSecondary">@color/brand_secondary</item>
+        <item name="colorOnSecondary">@color/brand_on_secondary</item>
+        <item name="colorTertiary">@color/brand_tertiary</item>
+        <item name="colorSurface">@color/surface_light</item>
+        <item name="colorOnSurface">@color/on_surface_light</item>
+        <item name="colorOnSurfaceVariant">@color/on_surface_variant_light</item>
+        <item name="colorOutline">@color/outline_light</item>
+        <item name="colorError">@color/error_color</item>
+        <item name="android:windowBackground">@color/surface_light</item>
+        <item name="android:statusBarColor">@color/surface_light</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="shapeAppearanceMediumComponent">@style/Shape.Hostel.Medium</item>
+        <item name="textInputStyle">@style/Widget.Hostel.TextInput</item>
+        <item name="android:navigationBarColor">@color/surface_light</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <style name="Theme.Hostel.Splash" parent="Theme.Hostel">
+        <item name="android:windowBackground">@color/brand_primary</item>
+        <item name="android:statusBarColor">@color/brand_primary</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+    <style name="Widget.Hostel.AuthPrimaryButton" parent="Widget.Hostel.Button">
+        <item name="android:backgroundTint">@color/brand_primary</item>
+        <item name="android:textColor">@color/brand_on_primary</item>
+    </style>
+    <style name="Widget.Hostel.Button" parent="Widget.Material3.Button">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:backgroundTint">@color/brand_primary</item>
+        <item name="android:textColor">@color/brand_on_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="Widget.Hostel.Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">52dp</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="strokeColor">?attr/colorOutline</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="Widget.Hostel.DashboardCard" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">?attr/colorSurfaceContainerLow</item>
+        <item name="cardCornerRadius">16dp</item>
+        <item name="cardElevation">1dp</item>
+        <item name="strokeColor">@color/outline_light</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="Widget.Hostel.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">16dp</item>
+        <item name="boxCornerRadiusTopEnd">16dp</item>
+        <item name="boxCornerRadiusBottomStart">16dp</item>
+        <item name="boxCornerRadiusBottomEnd">16dp</item>
+    </style>
+</resources>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/colorSurface"
+    android:orientation="vertical"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/brand_primary"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="22dp"
+        android:paddingTop="20dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="18dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/good_morning"
+                android:textColor="#E9FFFF"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/welcome_admin"
+                android:textColor="#FFFFFF"
+                android:textSize="25sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/adminDateText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:textColor="#E9FFFF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/adminNotificationButton"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            app:icon="@drawable/ic_notifications"
+            app:iconTint="#FFFFFF" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/adminSettingsButton"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            app:icon="@drawable/ic_settings"
+            app:iconTint="#FFFFFF" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true"
+        android:overScrollMode="never">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="16dp">
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="18dp"
+                android:columnCount="2"
+                android:useDefaultMargins="false">
+
+                <include layout="@layout/item_admin_stat_teal" android:id="@+id/statStudents" android:layout_width="0dp" android:layout_height="112dp" android:layout_columnWeight="1" android:layout_marginEnd="6dp"/>
+                <include layout="@layout/item_admin_stat_blue" android:id="@+id/statRooms" android:layout_width="0dp" android:layout_height="112dp" android:layout_columnWeight="1" android:layout_marginStart="6dp"/>
+                <include layout="@layout/item_admin_stat_green" android:id="@+id/statAvailable" android:layout_width="0dp" android:layout_height="112dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginEnd="6dp"/>
+                <include layout="@layout/item_admin_stat_orange" android:id="@+id/statOccupied" android:layout_width="0dp" android:layout_height="112dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginStart="6dp"/>
+                <include layout="@layout/item_admin_stat_yellow" android:id="@+id/statPayments" android:layout_width="0dp" android:layout_height="112dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginEnd="6dp"/>
+                <include layout="@layout/item_admin_stat_purple" android:id="@+id/statComplaints" android:layout_width="0dp" android:layout_height="112dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginStart="6dp"/>
+            </GridLayout>
+
+            <TextView
+                style="@style/TextAppearance.Material3.TitleLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="22dp"
+                android:text="@string/quick_actions"
+                android:textStyle="bold" />
+
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:columnCount="3">
+
+                <include layout="@layout/item_admin_action" android:id="@+id/actionStudents" android:layout_width="0dp" android:layout_height="116dp" android:layout_columnWeight="1" android:layout_marginEnd="6dp"/>
+                <include layout="@layout/item_admin_action" android:id="@+id/actionRooms" android:layout_width="0dp" android:layout_height="116dp" android:layout_columnWeight="1" android:layout_marginEnd="3dp" android:layout_marginStart="3dp"/>
+                <include layout="@layout/item_admin_action" android:id="@+id/actionPayments" android:layout_width="0dp" android:layout_height="116dp" android:layout_columnWeight="1" android:layout_marginStart="6dp"/>
+                <include layout="@layout/item_admin_action" android:id="@+id/actionComplaints" android:layout_width="0dp" android:layout_height="116dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginEnd="6dp"/>
+                <include layout="@layout/item_admin_action" android:id="@+id/actionAnnouncements" android:layout_width="0dp" android:layout_height="116dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginEnd="3dp" android:layout_marginStart="3dp"/>
+                <include layout="@layout/item_admin_action" android:id="@+id/actionReports" android:layout_width="0dp" android:layout_height="116dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginStart="6dp"/>
+                <include layout="@layout/item_admin_action" android:id="@+id/actionRoomRequests" android:layout_width="0dp" android:layout_height="116dp" android:layout_columnWeight="1" android:layout_marginTop="8dp" android:layout_marginEnd="6dp"/>
+            </GridLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/adminBottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="72dp"
+        android:background="?attr/colorSurface"
+        app:elevation="8dp"
+        app:labelVisibilityMode="labeled"
+        app:menu="@menu/menu_admin_bottom" />
+</LinearLayout>

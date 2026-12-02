@@ -1,0 +1,17 @@
+*.iml
+.gradle/
+/local.properties
+/.idea/
+.DS_Store
+/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Secrets and Firebase config: never commit
+app/google-services.json
+*.jks
+*.keystore
+keystore.properties
+service-account*.json
+*-firebase-adminsdk-*.json
